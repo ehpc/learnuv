@@ -37,6 +37,11 @@
     "type": "MIT",
     "url": "https://github.com/thlorenz/learnuv/blob/master/LICENSE"
   },
+  "overrides": {
+    "optimist": {
+      "minimist": "0.2.4"
+    }
+  },
   "engine": {
     "node": ">=0.8"
   }
