@@ -1,0 +1,41 @@
+name: Workshop security validation
+on:
+  pull_request:
+    paths:
+      - 'package.json'
+      - 'workshopper/**'
+      - 'exercises/02_idle/**'
+      - '.github/workflows/workshop-security.yml'
+permissions:
+  contents: read
+jobs:
+  verify-exercise:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install --ignore-scripts --no-audit
+      - name: Verify matching and different exercise reports
+        run: |
+          export HOME="$RUNNER_TEMP/learnuv-home"
+          mkdir -p "$HOME"
+          node learnuv select "02 IDLE"
+          cp exercises/02_idle/expected.txt "$HOME/.config/learnuv/02_idle.c"
+          node learnuv verify
+          printf 'different report\n' > "$HOME/.config/learnuv/02_idle.c"
+          if node learnuv verify; then exit 1; fi
+  audit:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install --ignore-scripts --no-audit
+      - run: npm audit --omit=dev
