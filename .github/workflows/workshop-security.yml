@@ -8,6 +8,41 @@ on:
       - '.github/workflows/workshop-security.yml'
 permissions:
   contents: read
+env:
+  WORKSHOP_FILES: |
+    /package.json
+    /learnuv
+    /exercises/menu.json
+    /exercises/01_system_info/exercise.js
+    /exercises/01_system_info/expected.txt
+    /exercises/01_system_info/problem.md
+    /exercises/02_idle/exercise.js
+    /exercises/02_idle/expected.txt
+    /exercises/02_idle/problem.md
+    /exercises/03_fs_readsync/exercise.js
+    /exercises/03_fs_readsync/expected.txt
+    /exercises/03_fs_readsync/problem.md
+    /exercises/04_fs_readasync/exercise.js
+    /exercises/04_fs_readasync/expected.txt
+    /exercises/04_fs_readasync/problem.md
+    /exercises/05_fs_readasync_context/exercise.js
+    /exercises/05_fs_readasync_context/expected.txt
+    /exercises/05_fs_readasync_context/problem.md
+    /exercises/06_fs_allasync/exercise.js
+    /exercises/06_fs_allasync/expected.txt
+    /exercises/06_fs_allasync/problem.md
+    /exercises/07_tcp_echo_server/exercise.js
+    /exercises/07_tcp_echo_server/problem.md
+    /exercises/08_horse_race/exercise.js
+    /exercises/08_horse_race/expected.txt
+    /exercises/08_horse_race/problem.md
+    /exercises/interactive_horse_race/exercise.js
+    /exercises/interactive_horse_race/expected.txt
+    /exercises/interactive_horse_race/problem.md
+    /workshopper/check-file-content.js
+    /workshopper/footer.md
+    /workshopper/help.txt
+    /workshopper/usage.txt
 jobs:
   verify-exercise:
     runs-on: ubuntu-22.04
@@ -15,6 +50,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: ${{ env.WORKSHOP_FILES }}
+      - name: Verify excluded credentials
+        run: test ! -e .env && test ! -e .npmrc
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
@@ -34,6 +73,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+      - name: Verify excluded credentials
+        run: test ! -e .env && test ! -e .npmrc
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
@@ -41,3 +85,4 @@ jobs:
       - run: npm view msee@0.1.2 repository --json
       - run: npm ls marked --all
       - run: npm audit --omit=dev
+
