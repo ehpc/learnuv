@@ -38,4 +38,5 @@ jobs:
         with:
           node-version: '20'
       - run: npm install --ignore-scripts --no-audit
+      - run: npm ls marked --all
       - run: npm audit --omit=dev
