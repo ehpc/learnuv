@@ -38,5 +38,6 @@ jobs:
         with:
           node-version: '20'
       - run: npm install --ignore-scripts --no-audit
+      - run: npm view msee@0.1.2 repository --json
       - run: npm ls marked --all
       - run: npm audit --omit=dev
